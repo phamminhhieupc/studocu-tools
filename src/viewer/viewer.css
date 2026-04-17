@@ -1,0 +1,146 @@
+/* ============================================================
+   Studocu Cleaner — Viewer / Print Styles
+   Injected into the page when the user clicks "Create PDF".
+   ============================================================ */
+
+/* Reset body to only show the viewer */
+body {
+  background-color: #f6f7fb !important;
+  margin: 0 !important;
+  overflow: auto !important;
+}
+
+/* Hide everything except the clean viewer container and the modal overlay */
+body > *:not(#clean-viewer-container):not(#sdc-overlay) {
+  display: none !important;
+}
+
+/* Container for all document pages */
+#clean-viewer-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+  z-index: 9999;
+}
+
+/* Individual document page */
+.std-page {
+  position: relative !important;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+  margin-bottom: 20px;
+  display: block !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* Cover bottom watermark strip — height set to cover Studocu's footer bar */
+.std-page::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  background-color: #fff !important;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Cover top watermark strip */
+.std-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background-color: #fff !important;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Background image layer */
+.layer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Text overlay layer (on top of the background image) */
+.layer-text {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: visible !important;
+}
+
+/* Only reset transform on .pc itself — child elements (subscripts, etc.)
+   may carry their own transform: translateY() for vertical positioning */
+.layer-text .pc {
+  transform: none !important;
+  overflow: visible !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* ============================================================
+   Print styles
+   ============================================================ */
+@media print {
+  @page {
+    margin: 0;
+    size: A4 portrait;
+  }
+
+  body {
+    background-color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #clean-viewer-container {
+    position: static !important;
+    width: 210mm !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  .std-page {
+    width: 210mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: always !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  /* No page break after the last page */
+  .std-page:last-child {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Ensure pseudo elements (watermark covers) print correctly */
+  .std-page::before,
+  .std-page::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: #fff !important;
+  }
+}
